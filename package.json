@@ -1,6 +1,6 @@
 {
 	"name": "@yinheli/pi-web-search",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Free web search and page fetch for pi, through Keenable's keyless public endpoints",
 	"keywords": [
 		"pi-package",
