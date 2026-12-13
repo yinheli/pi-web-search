@@ -102,6 +102,27 @@ output for consumers such as `codemode`; keep them stable.
   `git tag v0.2.0 && git push origin v0.2.0`.
 - `files` in `package.json` ships `src`, `README.md`, and `LICENSE` only. Do not add a
   build step without a reason; pi loads the TypeScript source.
+- `.github/dependabot.yml` groups npm minor/patch bumps into one weekly PR, keeps npm
+  majors separate, and groups the GitHub Actions bumps. Vulnerability alerts and Dependabot
+  security updates are enabled on the repository, so a new advisory also opens a PR on its
+  own. Run `pnpm audit` before releasing; it must report nothing.
+
+## Dependencies
+
+Everything here is a `devDependency`: the runtime behaves like a pi extension with no
+installed packages. Because of that, dependency PRs are cheap to take and worth keeping
+current.
+
+- `vitest` must stay at `>=4.1.12`. Older majors are unpatched for GHSA-82fw-gwwq-j7x9 and
+  GHSA-qxg6-89mg-rqv8 (dev-server path traversal / mock injection), and vitest 3 also drags
+  in a vulnerable `tinypool`.
+- `pnpm-workspace.yaml` carries the `overrides` block, which is where pnpm 11 wants them.
+  The current entry exists only because `@earendil-works/pi-coding-agent` pulls
+  `minimatch@11.0.9` (GHSA-3924-r96c-gp9w); drop it once the pi peer ships a newer
+  minimatch. Do not add overrides for packages we control.
+- `@earendil-works/pi-ai`, `@earendil-works/pi-coding-agent`, and `typebox` are pinned to
+  exact versions on purpose: they mirror the host that loads the extension. Bump them
+  together and re-run the tests, and keep the `peerDependencies` ranges at `*`.
 
 ## Commits
 

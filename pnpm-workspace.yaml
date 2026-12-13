@@ -1,3 +1,6 @@
+overrides:
+  # GHSA-3924-r96c-gp9w: minimatch <=11.0.9, pulled in by the pi dev dependency.
+  'minimatch@>=11.0.6 <=11.0.9': ^11.0.10
 allowBuilds:
   esbuild: true
   protobufjs: false
